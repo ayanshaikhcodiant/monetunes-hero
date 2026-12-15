@@ -1,4 +1,3 @@
-import { useState } from "react";
 import { motion, type Variants } from "motion/react";
 import { SOCIETY_NODES } from "../data/societies";
 import { useScan } from "../hooks/useScan";
@@ -20,10 +19,9 @@ const rise: Variants = {
 
 export function Hero() {
   const { scan, start, reset } = useScan(SOCIETY_NODES.length);
-  const [paused, setPaused] = useState(false);
 
   return (
-    <section aria-labelledby="hero-title" data-paused={paused} className="flex min-h-dvh flex-col overflow-hidden pt-16">
+    <section aria-labelledby="hero-title" className="flex min-h-dvh flex-col overflow-hidden pt-16">
       <div className="mx-auto flex w-full max-w-7xl flex-1 flex-col px-6">
         <div className="relative isolate grid flex-1 content-center items-center gap-x-10 gap-y-6 py-12 md:grid-cols-2 md:py-16 xl:gap-x-16">
           <div className="absolute inset-0 -z-10">
@@ -50,7 +48,7 @@ export function Hero() {
           <SocietyNetwork scan={scan} />
         </div>
 
-        <SocietyMarquee paused={paused} onTogglePause={() => setPaused((value) => !value)} />
+        <SocietyMarquee />
       </div>
     </section>
   );

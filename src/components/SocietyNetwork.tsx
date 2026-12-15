@@ -5,11 +5,21 @@ import type { Scan } from "../hooks/useScan";
 
 const VIEW = { width: 532, height: 336 };
 const NODE_SIZE = 96;
-const COMET_TAILS = [8, 16, 26, 38];
 const introDelay = (index: number) => 0.45 + index * 0.1;
 const pulseTiming = (node: SocietyNode, index: number) =>
   ({ "--pulse": `${node.pulse}s`, "--delay": `${1.5 + index * 0.4}s` }) as CSSProperties;
 const percent = (value: number, total: number) => `${(value / total) * 100}%`;
+
+const railPath = ({ railStart, railEnd }: SocietyNode) => `M${railStart.join(" ")} L${railEnd.join(" ")}`;
+
+function railPosition({ railStart: [x1, y1], railEnd: [x2, y2] }: SocietyNode): CSSProperties {
+  return {
+    left: percent(x1, VIEW.width),
+    top: percent(y1, VIEW.height),
+    width: percent(Math.hypot(x2 - x1, y2 - y1), VIEW.width),
+    rotate: `${Math.atan2(y2 - y1, x2 - x1)}rad`,
+  };
+}
 
 export function SocietyNetwork({ scan }: { scan: Scan }) {
   const [focusedId, setFocusedId] = useState<string | null>(null);
@@ -33,7 +43,7 @@ export function SocietyNetwork({ scan }: { scan: Scan }) {
           return (
             <g key={node.id}>
               <motion.path
-                d={node.rail}
+                d={railPath(node)}
                 strokeWidth={lit ? 2.5 : 1.5}
                 strokeLinecap="round"
                 className={`transition-[stroke] duration-300 ${lit ? "stroke-brand" : "stroke-ink/25"}`}
@@ -42,7 +52,7 @@ export function SocietyNetwork({ scan }: { scan: Scan }) {
                 transition={{ duration: 0.7, delay: introDelay(index), ease: "easeOut" }}
               />
               <motion.path
-                d={node.rail}
+                d={railPath(node)}
                 strokeWidth={3}
                 strokeLinecap="round"
                 className="stroke-brand"
@@ -50,22 +60,21 @@ export function SocietyNetwork({ scan }: { scan: Scan }) {
                 animate={{ pathLength: 1, pathOffset: 0, opacity: [0, 1, 1, 0] }}
                 transition={{ duration: 0.9, delay: introDelay(index), ease: "easeOut" }}
               />
-              {idle && COMET_TAILS.map((tail) => (
-                <path
-                  key={tail}
-                  d={node.rail}
-                  pathLength={100}
-                  strokeWidth={2.75}
-                  strokeOpacity={0.4}
-                  strokeDasharray={`${tail} 300`}
-                  className="animate-comet stroke-brand"
-                  style={{ ...pulseTiming(node, index), "--tail": `${tail}px` } as CSSProperties}
-                />
-              ))}
             </g>
           );
         })}
       </svg>
+
+      {idle && SOCIETY_NODES.map((node, index) => (
+        <div
+          key={node.id}
+          aria-hidden="true"
+          className="absolute -mt-px h-0.5 origin-left sm:-mt-[1.5px] sm:h-[3px] overflow-hidden rounded-full"
+          style={{ ...railPosition(node), ...pulseTiming(node, index) }}
+        >
+          <div className="h-full w-[38%] animate-comet bg-linear-to-r from-transparent to-brand" />
+        </div>
+      ))}
 
       <CentreTile progress={reached / SOCIETY_NODES.length} idle={idle} />
 

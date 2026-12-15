@@ -1,10 +1,10 @@
+import { NAV_ITEMS } from "../data/navigation";
 import { Button } from "./Button";
-
-const NAV_ITEMS = ["Pricing", "Partners", "How it works", "Blog"];
+import { MobileMenu } from "./MobileMenu";
 
 export function Header() {
   return (
-    <header className="absolute inset-x-0 top-0 z-10">
+    <header className="fixed inset-x-0 top-0 z-10 bg-canvas md:absolute md:bg-transparent">
       <div className="mx-auto flex h-16 max-w-7xl items-center gap-6 px-6">
         <a href="/" className="shrink-0">
           <img src="/logos/monetunes.png" alt="Monetunes" width={150} height={28} className="h-6 w-auto sm:h-7" />
@@ -19,7 +19,10 @@ export function Header() {
             </a>
           ))}
         </nav>
-        <Button variant="outline" className="ml-auto cursor-default">Sign up</Button>
+        <div className="ml-auto flex items-center gap-3">
+          <Button variant="outline" className="cursor-default">Sign up</Button>
+          <MobileMenu />
+        </div>
       </div>
     </header>
   );

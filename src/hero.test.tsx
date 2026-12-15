@@ -1,8 +1,11 @@
 import { afterEach, describe, expect, it } from "vitest";
-import { cleanup, render, screen } from "@testing-library/react";
+import { cleanup, render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { App } from "./App";
+import { NAV_ITEMS, USE_CASES } from "./data/navigation";
 import { parseArtistQuery } from "./lib/parseArtistQuery";
+
+window.matchMedia ??= () => new EventTarget() as MediaQueryList;
 
 afterEach(cleanup);
 
@@ -50,5 +53,20 @@ describe("hero", () => {
     const links = screen.getAllByRole("link");
     expect(links.map((link) => link.getAttribute("href"))).toEqual(["/"]);
     expect(document.querySelectorAll("a[href^='http']")).toHaveLength(0);
+  });
+
+  it("opens the mobile menu with all its content and closes it with Escape", async () => {
+    const user = userEvent.setup();
+    render(<App />);
+    const toggle = screen.getByRole("button", { name: "Open menu" });
+    await user.click(toggle);
+    const menu = within(screen.getByRole("navigation", { name: "Mobile" }));
+    for (const name of [...NAV_ITEMS, ...USE_CASES, "Free royalty calculator", "Book a demo", "Sign in"]) {
+      expect(menu.getByRole("button", { name })).toBeTruthy();
+    }
+    await user.keyboard("{Escape}");
+    expect(toggle.getAttribute("aria-expanded")).toBe("false");
+    expect(document.activeElement).toBe(toggle);
+    await waitFor(() => expect(screen.queryByRole("navigation", { name: "Mobile" })).toBeNull());
   });
 });

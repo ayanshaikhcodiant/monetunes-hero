@@ -33,10 +33,12 @@ Open the address shown in the terminal, usually http://localhost:5173.
 - **Opening sequence:** rings spread from the logo, lines shoot out, each society lights up and an equaliser rises.
 - **Interactive search:** submitting an artist name lights up the societies one by one.
 - **Society diagram:** hover, tap or tab to a society to see its name and country. It also works on mobile.
+- **Mobile menu:** a full-screen menu that closes with Escape or after a tap.
 - **Validation:** empty input and non-Spotify links show a clear message.
-- **Motion control:** one button pauses every looping animation. With reduced motion on, slide and scale entrances are dropped.
+- **Logo strip:** scrolls on its own and pauses while the mouse is over it.
+- **Reduced motion:** slide and scale entrances are dropped when the device asks for it.
 
-The search is a visual demo and does not call an API. Navigation items, "Sign up" and "Book a demo" are display only.
+The search is a visual demo and does not call an API. Navigation and menu items, "Sign up" and "Book a demo" are display only.
 
 ## Project structure
 
@@ -44,6 +46,7 @@ The search is a visual demo and does not call an API. Navigation items, "Sign up
 src/
   components/
     Header.tsx           Logo and navigation
+    MobileMenu.tsx       Three-line menu for phones
     Hero.tsx             Layout and entrance animation
     RoyaltySearch.tsx    Search form and validation
     ScanStatus.tsx       Message below the form
@@ -51,6 +54,7 @@ src/
     SoundWave.tsx        Equaliser background
     SocietyMarquee.tsx   Moving logo strip
     Button.tsx           Shared button
+  data/navigation.ts     Menu items
   data/societies.ts      Societies and logos
   hooks/useScan.ts       Scan state shared by the form and diagram
   lib/parseArtistQuery.ts  Input validation
