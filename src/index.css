@@ -1,0 +1,78 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+
+  --color-canvas: hsl(0 0% 4%);
+  --color-surface: hsl(0 0% 8%);
+  --color-surface-raised: hsl(0 0% 13%);
+  --color-ink: hsl(0 0% 98%);
+  --color-ink-muted: hsl(0 0% 72%);
+  --color-brand: hsl(351 78% 47%);
+  --color-brand-press: hsl(351 78% 38%);
+  --color-brand-text: hsl(351 90% 66%);
+
+}
+
+@theme inline {
+  --animate-marquee: marquee 40s linear infinite;
+  --animate-depart: depart var(--pulse) linear var(--delay) infinite backwards;
+  --animate-comet: comet var(--pulse) linear var(--delay) infinite backwards;
+  --animate-land: land var(--pulse) linear var(--delay) infinite backwards;
+  --animate-bar: bar 2s ease-in-out infinite alternate;
+
+  --animate-bar-rise: bar-rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  --animate-ignite: ignite 1.1s ease-out var(--delay) both;
+  --animate-shockwave: shockwave 1.5s cubic-bezier(0.16, 1, 0.3, 1) var(--delay) both;
+
+  @keyframes marquee {
+    to { transform: translateX(-50%); }
+  }
+  @keyframes depart {
+    0%, 26%, 100% { opacity: 0; }
+    5% { opacity: 1; }
+  }
+  @keyframes comet {
+    0% { stroke-dashoffset: var(--tail); animation-timing-function: cubic-bezier(0.35, 0, 0.65, 1); }
+    50% { stroke-dashoffset: calc(var(--tail) - 100px); }
+    66%, 100% { stroke-dashoffset: -100px; }
+  }
+  @keyframes land {
+    0%, 49% { opacity: 0; transform: scale(1.02); }
+    54% { opacity: 0.9; transform: scale(1.07); }
+    76%, 100% { opacity: 0; transform: scale(1.26); }
+  }
+  @keyframes bar {
+    from { transform: scaleY(calc(var(--bar) * 0.35)); }
+    to { transform: scaleY(var(--bar)); }
+  }
+  @keyframes bar-rise {
+    from { transform: scaleY(0); }
+  }
+  @keyframes ignite {
+    0% { opacity: 0; }
+    25% { opacity: 1; }
+    100% { opacity: 0; }
+  }
+  @keyframes shockwave {
+    0% { opacity: 0; transform: scale(1); }
+    12% { opacity: 0.8; }
+    100% { opacity: 0; transform: scale(4.2); }
+  }
+}
+
+[data-paused="true"] * {
+  animation-play-state: paused !important;
+}
+
+@layer base {
+  body {
+    @apply bg-canvas font-sans text-ink antialiased;
+  }
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-ink;
+  }
+}

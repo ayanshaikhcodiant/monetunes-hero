@@ -1,0 +1,64 @@
+# Monetunes Hero
+
+A rebuild of the Monetunes homepage hero section. It is fully responsive, animated and keyboard accessible.
+
+## Tech stack
+
+- React 19 and TypeScript
+- Vite
+- Tailwind CSS v4
+- Motion (Framer Motion)
+- Vitest and Testing Library
+
+## Getting started
+
+```bash
+npm install
+npm run dev
+```
+
+Open the address shown in the terminal, usually http://localhost:5173.
+
+## Scripts
+
+| Command | What it does |
+|---|---|
+| `npm run dev` | Starts the development server |
+| `npm test` | Runs the tests |
+| `npm run build` | Type-checks and builds into `dist` |
+| `npm run preview` | Serves the production build locally |
+
+## Features
+
+- **Opening sequence:** rings spread from the logo, lines shoot out, each society lights up and an equaliser rises.
+- **Interactive search:** submitting an artist name lights up the societies one by one.
+- **Society diagram:** hover, tap or tab to a society to see its name and country. It also works on mobile.
+- **Validation:** empty input and non-Spotify links show a clear message.
+- **Motion control:** one button pauses every looping animation. With reduced motion on, slide and scale entrances are dropped.
+
+The search is a visual demo and does not call an API. Navigation items, "Sign up" and "Book a demo" are display only.
+
+## Project structure
+
+```
+src/
+  components/
+    Header.tsx           Logo and navigation
+    Hero.tsx             Layout and entrance animation
+    RoyaltySearch.tsx    Search form and validation
+    ScanStatus.tsx       Message below the form
+    SocietyNetwork.tsx   Animated society diagram
+    SoundWave.tsx        Equaliser background
+    SocietyMarquee.tsx   Moving logo strip
+    Button.tsx           Shared button
+  data/societies.ts      Societies and logos
+  hooks/useScan.ts       Scan state shared by the form and diagram
+  lib/parseArtistQuery.ts  Input validation
+```
+
+## Deployment
+
+Works on Vercel and Netlify with no environment variables.
+
+- Build command: `npm run build`
+- Output directory: `dist`
