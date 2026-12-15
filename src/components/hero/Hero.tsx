@@ -1,7 +1,7 @@
 import { motion, type Variants } from "motion/react";
-import { SOCIETY_NODES } from "../data/societies";
-import { useScan } from "../hooks/useScan";
-import { Button } from "./Button";
+import { SOCIETY_NODES } from "../../data/societies";
+import { useScan } from "../../hooks/useScan";
+import { Button } from "../ui/Button";
 import { RoyaltySearch } from "./RoyaltySearch";
 import { ScanStatus } from "./ScanStatus";
 import { SocietyMarquee } from "./SocietyMarquee";

@@ -1,4 +1,4 @@
-import { MARQUEE_LOGOS } from "../data/societies";
+import { MARQUEE_LOGOS } from "../../data/societies";
 
 export function SocietyMarquee() {
   return (

@@ -1,7 +1,7 @@
 import { useRef, useState, type FormEvent } from "react";
-import type { Scan } from "../hooks/useScan";
-import { parseArtistQuery } from "../lib/parseArtistQuery";
-import { Button } from "./Button";
+import type { Scan } from "../../hooks/useScan";
+import { parseArtistQuery } from "../../lib/parseArtistQuery";
+import { Button } from "../ui/Button";
 
 type Props = {
   scan: Scan;

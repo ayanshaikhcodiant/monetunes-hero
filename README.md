@@ -2,6 +2,8 @@
 
 A rebuild of the Monetunes homepage hero section. It is fully responsive, animated and keyboard accessible.
 
+**Live demo:** https://monetunes-hero-build.vercel.app
+
 ## Tech stack
 
 - React 19 and TypeScript
@@ -45,18 +47,23 @@ The search is a visual demo and does not call an API. Navigation and menu items,
 ```
 src/
   components/
-    Header.tsx           Logo and navigation
-    MobileMenu.tsx       Three-line menu for phones
-    Hero.tsx             Layout and entrance animation
-    RoyaltySearch.tsx    Search form and validation
-    ScanStatus.tsx       Message below the form
-    SocietyNetwork.tsx   Animated society diagram
-    SoundWave.tsx        Equaliser background
-    SocietyMarquee.tsx   Moving logo strip
-    Button.tsx           Shared button
-  data/navigation.ts     Menu items
-  data/societies.ts      Societies and logos
-  hooks/useScan.ts       Scan state shared by the form and diagram
+    layout/
+      Header.tsx           Logo and navigation
+      MobileMenu.tsx       Three-line menu for phones
+    hero/
+      Hero.tsx             Layout and entrance animation
+      RoyaltySearch.tsx    Search form
+      ScanStatus.tsx       Message below the form
+      SocietyNetwork.tsx   Animated society diagram
+      NetworkNode.tsx      One society in the diagram
+      CentreTile.tsx       Monetunes logo in the centre
+      networkLayout.ts     Diagram sizes, positions and timing
+      SoundWave.tsx        Equaliser background
+      SocietyMarquee.tsx   Moving logo strip
+    ui/
+      Button.tsx           Shared button
+  data/                    Menu items, societies and logos
+  hooks/useScan.ts         Scan state shared by the form and diagram
   lib/parseArtistQuery.ts  Input validation
 ```
 

@@ -1,5 +1,5 @@
 import { AnimatePresence, motion } from "motion/react";
-import type { Scan } from "../hooks/useScan";
+import type { Scan } from "../../hooks/useScan";
 
 export function ScanStatus({ scan }: { scan: Scan }) {
   return (

@@ -1,5 +1,5 @@
-import { NAV_ITEMS } from "../data/navigation";
-import { Button } from "./Button";
+import { NAV_ITEMS } from "../../data/navigation";
+import { Button } from "../ui/Button";
 import { MobileMenu } from "./MobileMenu";
 
 export function Header() {

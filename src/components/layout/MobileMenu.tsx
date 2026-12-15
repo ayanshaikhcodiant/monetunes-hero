@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { NAV_ITEMS, USE_CASES } from "../data/navigation";
-import { Button } from "./Button";
+import { NAV_ITEMS, USE_CASES } from "../../data/navigation";
+import { Button } from "../ui/Button";
 
 const BAR = "absolute left-0 h-0.5 w-6 rounded-full bg-ink transition duration-200";
 
